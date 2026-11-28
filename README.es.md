@@ -68,7 +68,7 @@ El video lo genera un script (`scripts/video/grabar.py`): maneja las tres pantal
 
 **Por dentro**
 - **48 endpoints REST**, documentados con OpenAPI/Swagger.
-- **36 tests de integración** que corren en cada push con GitHub Actions.
+- **39 tests de integración** que corren en cada push con GitHub Actions.
 - Notificaciones por email (reserva, cancelación, reprogramación y recuperación de contraseña) con la API de Resend.
 - Diseño responsive, revisado en celular y computadora.
 
@@ -98,7 +98,9 @@ El endpoint de disponibilidad trae los horarios, bloqueos, ausencias y citas de 
 - Tiene límite de pedidos (3 por minuto).
 
 ### 5. Reglas que respetan la zona horaria
-"¿Todavía se puede cancelar esta cita?" depende de la hora local de la clínica, no de la del servidor (que en Render está en UTC). Todas las comparaciones de tiempo usan `ZoneInfo("America/Montevideo")`.
+"¿Todavía se puede cancelar esta cita?" depende de la hora local de la clínica, no de la del servidor (que en Render está en UTC, 3 horas adelante). Todas las comparaciones de "ahora" y "hoy" pasan por `ahora_en_la_clinica()` / `hoy_en_la_clinica()` (`ZoneInfo("America/Montevideo")`).
+
+*Bug encontrado y arreglado:* algunas comparaciones todavía usaban el reloj del servidor, y un turno de dentro de una hora se veía como "pasado" y no se podía reservar. Un test en `tests/test_time_utils.py` lo reproduce en GitHub Actions (que corre en UTC) y ahora lo vigila.
 
 ### 6. Deploys automáticos y seguros
 En cada deploy, Render ejecuta `alembic upgrade head && uvicorn ...`. Gracias al `&&`, si una migración falla la versión nueva nunca arranca y sigue funcionando la anterior.

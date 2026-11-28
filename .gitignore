@@ -31,4 +31,11 @@ docs/ESTADO_PROYECTO.md
 docs/CODIGO_REFERENCIA.md
 docs/GUIA_MAESTRA.md
 docs/README_PUBLICO.md
+docs/METODOLOGIA_TRABAJO.md
+docs/METODOLOGIA_Y_CONTEXTO.md
+docs/DIARIO.md
+docs/CODIGO.md
+docs/ESTUDIO.md
+docs/estudio/
+docs/ESTUDIO_*.pdf
 .env.test
