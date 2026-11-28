@@ -279,4 +279,4 @@ docs/           → PRD, technical docs, screenshots
 ## 👨‍💻 Author
 
 **Kelvis Moncayo** — Backend developer (Python)
-- [LinkedIn](https://linkedin.com/in/kelvismoncayohurtado)
+- [LinkedIn](https://www.linkedin.com/in/kelvismoncayohurtado95)
