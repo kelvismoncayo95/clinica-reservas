@@ -35,6 +35,10 @@ nuevo sobre cómo trabajar, se agrega aquí (no se crean archivos aparte).
    (tablas y listas ayudan).
 8. Cuando subas cambios, dime **en qué Pull Request están** y si ya quedaron
    publicados o falta que yo haga merge.
+9. **Cuando pregunto "¿puedes hacer X?", respóndeme en general, no solo
+   sobre este chat.** Si aquí no se puede, dime cómo SÍ se puede (otra
+   herramienta o app de Claude, otro paso). Formato: "Sí, se puede así:
+   ... (en esta sesión no, porque ...)". Empieza por lo que sí se puede.
 
 ## Mi objetivo de carrera (para orientar las decisiones)
 
