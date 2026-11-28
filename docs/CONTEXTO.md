@@ -43,4 +43,5 @@ Reglas clave:
 4. ~~**Recuperación de contraseña:** Implementar "Olvidé mi contraseña".~~ (Resuelto)
 5. ~~**Fechas en agenda del paciente:** Mejorar legibilidad.~~ (Resuelto)
 6. ~~**Horarios en agenda:** Mejorar legibilidad.~~ (Resuelto)
-7. **Búsqueda con tildes:** El buscador debe tratar "Garcia" y "García" como iguales (usar normalización o `unaccent` en PostgreSQL).
+7. ~~**Búsqueda con tildes:** "Lucia" y "Lucía" encuentran lo mismo.~~ (Resuelto, verificado en la prueba de punta a punta del 2026-11-28)
+8. **Médicos sin horarios:** al paciente le aparecen en la lista médicos recién creados que todavía no tienen horarios (el calendario queda sin días disponibles). Mejor ocultarlos hasta que tengan agenda.
