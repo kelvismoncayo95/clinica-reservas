@@ -35,6 +35,10 @@ nuevo sobre cómo trabajar, se agrega aquí (no se crean archivos aparte).
    (tablas y listas ayudan).
 8. Cuando subas cambios, dime **en qué Pull Request están** y si ya quedaron
    publicados o falta que yo haga merge.
+9. **Cuando pregunto "¿puedes hacer X?", respóndeme en general, no solo
+   sobre este chat.** Si aquí no se puede, dime cómo SÍ se puede (otra
+   herramienta o app de Claude, otro paso). Formato: "Sí, se puede así:
+   ... (en esta sesión no, porque ...)". Empieza por lo que sí se puede.
 
 ## Mi objetivo de carrera (para orientar las decisiones)
 
@@ -47,6 +51,19 @@ Las ofertas de Montevideo que me interesan piden sobre todo:
 La más realista: una fintech que usa Python y acepta perfil junior.
 Plan: terminar este proyecto y después hacer un segundo proyecto
 (una **API de billetera digital**) orientado a esas ofertas.
+
+## Reglas para TODOS mis proyectos
+
+1. **Primero los documentos, después el código.** Antes de programar un
+   proyecto nuevo se escriben, en este orden:
+   PRD → TRD → App Flow → UX/UI → Backend Schema → Plan de implementación.
+   No se empieza a programar hasta que yo los revise.
+2. **Cada proyecto tiene demo pública** que cualquiera pueda usar libremente
+   (cuentas de prueba, datos ficticios y, si hace falta, un reinicio
+   automático de los datos de la demo).
+3. Próximo proyecto: **API de billetera digital** (`digital-wallet-api`).
+   Código en inglés, documentación en inglés + español. Deploy en Render +
+   Neon + Upstash (Redis); AWS queda como paso opcional al final.
 
 ## Reglas del proyecto
 
