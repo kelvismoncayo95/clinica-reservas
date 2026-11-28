@@ -22,6 +22,16 @@ Hecha con **FastAPI**, **PostgreSQL** y **JavaScript sin frameworks**, con foco 
 
 ---
 
+## 🎬 Video (40 s)
+
+Dos pacientes y la recepción al mismo tiempo: uno reserva un horario, al otro le aparece ocupado, el primero cancela y el horario vuelve a quedar libre.
+
+[![Ver el recorrido](docs/video/portada.jpg)](docs/video/recorrido.mp4)
+
+El video lo genera un script (`scripts/video/grabar.py`): maneja las tres pantallas en Edge con los botones reales y arma el MP4 (sin ffmpeg).
+
+---
+
 ## 🌐 Demo en vivo
 
 | | Link |

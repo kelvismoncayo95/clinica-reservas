@@ -19,6 +19,8 @@ depends_on: Union[str, Sequence[str], None] = None
 
 def upgrade() -> None:
     """Agrega constraint de exclusion para evitar solapamiento de citas confirmadas."""
+    # gist con "doctor_id WITH =" necesita btree_gist; en una base nueva no viene activada.
+    op.execute("CREATE EXTENSION IF NOT EXISTS btree_gist")
     op.execute(
         """
         ALTER TABLE appointments
