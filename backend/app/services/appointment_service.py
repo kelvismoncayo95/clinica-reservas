@@ -18,6 +18,7 @@ from app.core.config import get_settings
 from app.services.email_service import enviar_email
 from app.services.email_templates import get_email_reserva, get_email_reserva_medico, get_email_cancelacion, get_email_reprogramacion
 from app.services.time_utils import (
+    ahora_en_la_clinica,
     generate_slots,
     is_past_datetime,
     ranges_overlap,
@@ -506,7 +507,7 @@ def update_status(
         appointment_dt = datetime.combine(
             appointment.appointment_date, appointment.start_time
         )
-        if appointment_dt > datetime.now():
+        if appointment_dt > ahora_en_la_clinica():
             raise AppointmentServiceError(
                 "No podes marcar asistencia antes de que la cita haya ocurrido"
             )

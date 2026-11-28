@@ -12,7 +12,7 @@ from app.schemas.block import BlockCreate
 from app.schemas.schedule import ScheduleCreate, ScheduleUpdate
 from app.schemas.appointment import AppointmentResponse
 from app.services.appointment_helpers import enrich_appointments
-from app.services.time_utils import ranges_overlap
+from app.services.time_utils import hoy_en_la_clinica, ranges_overlap
 
 
 ALLOWED_DURATIONS = (15, 30, 45, 60)
@@ -158,7 +158,7 @@ def close_schedule(
     que quedan despues de end_date (las que el admin tiene que
     gestionar).
     """
-    if end_date < date.today():
+    if end_date < hoy_en_la_clinica():
         raise ScheduleServiceError(
             "La fecha de corte no puede ser en el pasado"
         )
@@ -195,7 +195,7 @@ def count_future_appointments(
     Solo cuenta las que caen en el mismo dia de la semana del horario
     y tienen fecha >= hoy.
     """
-    hoy = date.today()
+    hoy = hoy_en_la_clinica()
     stmt = select(Appointment).where(
         Appointment.doctor_id == schedule.doctor_id,
         Appointment.status == "confirmed",

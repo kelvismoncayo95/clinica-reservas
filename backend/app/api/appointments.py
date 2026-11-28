@@ -168,10 +168,11 @@ def get_appointment(
 def _appointment_is_future(appointment: Appointment) -> bool:
     """True si la cita es futura."""
     from datetime import datetime
+    from app.services.time_utils import ahora_en_la_clinica
     target = datetime.combine(
         appointment.appointment_date, appointment.start_time
     )
-    return target > datetime.now()
+    return target > ahora_en_la_clinica()
 
 
 @router.patch(

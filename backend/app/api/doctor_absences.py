@@ -9,6 +9,7 @@ from app.database import get_db
 from app.models.doctor import Doctor
 from app.models.doctor_absence import DoctorAbsence
 from app.models.user import User
+from app.services.time_utils import hoy_en_la_clinica
 from app.schemas.doctor_absence import (
     DoctorAbsenceCreate,
     DoctorAbsenceResolve,
@@ -68,7 +69,7 @@ def notify_absence(
 
     doctor = _get_current_doctor(db, current_user)
 
-    if data.absence_date < date.today():
+    if data.absence_date < hoy_en_la_clinica():
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="No podes notificar una ausencia en el pasado",

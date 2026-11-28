@@ -9,7 +9,7 @@ from app.models.appointment import Appointment
 from app.models.block import Block
 from app.models.doctor_absence import DoctorAbsence
 from app.models.schedule import Schedule
-from app.services.time_utils import generate_slots, ranges_overlap
+from app.services.time_utils import generate_slots, hoy_en_la_clinica, ranges_overlap
 
 
 class AvailabilitySlot:
@@ -70,7 +70,7 @@ def _get_confirmed_appointments(
 
 def _is_past(appointment_date: date) -> bool:
     """True si la fecha es anterior a hoy."""
-    return appointment_date < date.today()
+    return appointment_date < hoy_en_la_clinica()
 
 
 def get_availability(

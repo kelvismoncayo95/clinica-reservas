@@ -1,4 +1,4 @@
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, time, timedelta
 from zoneinfo import ZoneInfo
 from fastapi.testclient import TestClient
 from app.main import app
@@ -28,6 +28,20 @@ def proximo_dia_habil(desde: date, dias_adelante: int = 1) -> date:
     while fecha.weekday() > 4:
         fecha += timedelta(days=1)
     return fecha
+
+
+def horario_a_menos_de_24h(ahora: datetime) -> datetime:
+    """Un horario de crear_medico_full (9:00 a 16:30) que esté entre 2 y 22 horas en el futuro.
+
+    Antes los tests usaban "mañana a las 10:00", que solo queda a menos de 24 h si corren después
+    de las 10: de mañana fallaban. En cualquier momento del día hay al menos un horario en esa ventana.
+    """
+    candidatos = [
+        datetime.combine((ahora + timedelta(days=dias)).date(), time(minutos // 60, minutos % 60), tzinfo=ahora.tzinfo)
+        for dias in (0, 1)
+        for minutos in range(9 * 60, 17 * 60, 30)
+    ]
+    return next(c for c in candidatos if timedelta(hours=2) <= c - ahora <= timedelta(hours=22))
 
 
 def test_crear_cita_exitosa():
@@ -70,7 +84,7 @@ def test_rechazar_solapamiento():
 
 
 def test_zona_horaria_cancelacion_25_horas():
-    """Test: una cita a ~18 horas reales debe rechazar la cancelación (bug de zona horaria)."""
+    """Test: una cita a menos de 24 horas reales debe rechazar la cancelación (bug de zona horaria)."""
     crear_paciente("paciente4@test.com", "prueba123", "44444444")
     headers = get_auth_headers("paciente4@test.com", "prueba123")
 
@@ -79,14 +93,13 @@ def test_zona_horaria_cancelacion_25_horas():
 
     tz = ZoneInfo(get_settings().CLINIC_TIMEZONE)
     ahora = datetime.now(tz)
-    # Mañana a las 10:00 (está a ~18 horas de ahora, menos de 24)
-    manana = (ahora + timedelta(days=1)).date()
+    inicio = horario_a_menos_de_24h(ahora)
 
     payload = {
         "doctor_id": 1,
         "specialty_id": esp.id,
-        "appointment_date": manana.isoformat(),
-        "start_time": "10:00:00"
+        "appointment_date": inicio.date().isoformat(),
+        "start_time": inicio.strftime("%H:%M:%S"),
     }
     r_crear = client.post("/api/v1/appointments", json=payload, headers=headers)
     if r_crear.status_code != 201:
@@ -115,14 +128,13 @@ def test_rechazar_cancelacion_sin_anticipacion():
     crear_medico_full("medico3@test.com", "prueba123", "MP-003", esp.id)
 
     tz = ZoneInfo(get_settings().CLINIC_TIMEZONE)
-    ahora = datetime.now(tz)
-    manana = (ahora + timedelta(days=1)).date()
+    inicio = horario_a_menos_de_24h(datetime.now(tz))
 
     payload = {
         "doctor_id": 1,
         "specialty_id": esp.id,
-        "appointment_date": manana.isoformat(),
-        "start_time": "10:00:00"
+        "appointment_date": inicio.date().isoformat(),
+        "start_time": inicio.strftime("%H:%M:%S"),
     }
     r_crear = client.post("/api/v1/appointments", json=payload, headers=headers)
     if r_crear.status_code != 201:
